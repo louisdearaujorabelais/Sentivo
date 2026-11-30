@@ -1,0 +1,7 @@
+{
+  "name": "sentivo-maquette",
+  "version": "1.0.0",
+  "description": "Maquette fonctionnelle : page d'accueil + recherche (API Node sans dépendance + front)",
+  "scripts": { "start": "node src/main.js" },
+  "engines": { "node": ">=18" }
+}

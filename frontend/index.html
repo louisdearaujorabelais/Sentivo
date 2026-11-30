@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentivo — Solutions de sécurité SaaS</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Charte Sentivo : Bleu Nuit #0A1128 / #0B192C, Bleu Royal #0052D4, Cyan #00F2FE, Blanc, Gris clair #E2E8F0 ; Montserrat (titres), Inter (texte) */
+:root{--night:#0A1128;--night2:#0B192C;--royal:#0052D4;--cyan:#00F2FE;--white:#fff;--grey:#E2E8F0;--muted:#A9B8CE;--edge:rgba(0,242,254,.28);--warn:#FFA98A;--grad:linear-gradient(90deg,#0052D4,#0077CC)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--grey);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.cat b{font-family:Montserrat,"Segoe UI",sans-serif;color:var(--white)}
+a,button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--night);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;height:72px}
+.logo{display:flex;align-items:center}.logo img{height:44px;width:auto;display:block}
+.search{flex:1;min-width:0}
+.search input{width:100%;height:42px;border:1px solid var(--edge);border-radius:999px;padding:0 18px;background:var(--night2);color:var(--white)}
+.search input::placeholder{color:var(--muted)}
+.pill{position:relative;background:transparent;border:2px solid var(--royal);color:var(--white);height:42px;padding:0 18px;border-radius:999px;cursor:pointer;font-weight:600}
+.pill:hover{border-color:var(--cyan)}
+.dot{position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:var(--cyan);display:none}
+.dot.on{display:block}
+nav#menu{background:var(--night2);border-bottom:1px solid var(--edge)}
+nav#menu[hidden]{display:none}
+nav#menu a{display:block;padding:11px 16px;text-decoration:none}
+nav#menu a:hover{color:var(--cyan)}
+h2{font-size:1.5rem;margin:44px 0 18px}
+.hero{padding:44px 28px;min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:14px;border-radius:14px 14px 0 0;border:1px solid var(--edge);border-bottom:0}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:0;font-weight:800;max-width:18ch}
+.hero p{margin:0;max-width:46ch;font-size:1.1rem;color:var(--white)}
+.btn{display:inline-block;background:var(--grad);color:var(--white);border:0;padding:12px 24px;font-weight:700;cursor:pointer;text-decoration:none;border-radius:999px;width:fit-content}
+.btn:hover{box-shadow:0 0 0 3px rgba(0,242,254,.35)}
+.ctrl{display:flex;gap:8px;align-items:center;background:var(--night2);padding:8px 12px;border:1px solid var(--edge);border-radius:0 0 14px 14px}
+.ctrl button{background:none;border:1px solid var(--edge);color:var(--white);width:36px;height:36px;cursor:pointer;border-radius:50%}
+.ctrl .pip{width:12px;height:12px;border-radius:50%;padding:0;border:2px solid var(--cyan)}
+.ctrl .pip[aria-current=true]{background:var(--cyan)}
+.fixed{max-width:70ch;color:var(--muted);margin:24px 0 0}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.cat,.card{background:var(--night2);border:1px solid var(--edge);border-radius:12px}
+.cat{text-align:left;padding:22px 20px;cursor:pointer;min-height:150px;color:var(--grey)}
+.cat:hover{border-color:var(--cyan)}
+.cat b{display:block;font-size:1.5rem;margin:8px 0 4px}
+.ic svg{width:40px;height:40px;stroke:var(--cyan);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;overflow:hidden}
+.card .body{padding:18px 18px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:4px 0 0;font-size:1.05rem}
+.card .d{color:var(--muted);font-size:.92rem;margin:0}
+.price{font-weight:700;font-size:1.25rem;margin-top:auto;padding-top:8px;color:var(--cyan)}
+.price small{font-weight:400;color:var(--muted);font-size:.8rem}
+.state{font-size:.85rem;font-weight:600;color:var(--grey)}
+.card.off{opacity:.75}.card.off .state{color:var(--warn)}.card.off .price{color:var(--muted)}
+.add{margin:0 18px 18px;background:var(--grad);color:var(--white);border:0;padding:11px;cursor:pointer;font-weight:700;border-radius:999px}
+.add:hover:not(:disabled){box-shadow:0 0 0 3px rgba(0,242,254,.35)}
+.add:disabled{background:#26344d;color:var(--muted);cursor:not-allowed}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;background:var(--night2);border:1px solid var(--edge);border-radius:12px;padding:16px;margin-bottom:12px}
+.filters label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px}
+.filters input,.filters select{height:40px;border:1px solid var(--edge);border-radius:8px;padding:0 10px;background:var(--night);color:var(--white)}
+.filters .chk{flex-direction:row;align-items:center;gap:8px;align-self:end;height:40px}
+.filters .chk input{height:auto;accent-color:var(--royal)}
+.meta{color:var(--muted);margin:8px 0 16px}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:24px 0}
+.pager button{padding:8px 16px;border:2px solid var(--royal);border-radius:999px;background:none;cursor:pointer;color:var(--white)}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+.empty{padding:32px;border:1px dashed var(--edge);border-radius:12px}
+footer{background:var(--night2);border-top:1px solid var(--edge);margin-top:56px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
+@media (max-width:700px){footer{display:none}}
+@media (prefers-reduced-motion:no-preference){.cat,.card{transition:border-color .15s}.card:hover{border-color:var(--cyan)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <button class="pill" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <a class="logo" href="/"><picture><source media="(max-width:600px)" srcset="assets/logo-simple.png"><img src="assets/logo-complet.png" alt="Sentivo Cybersecurity — accueil"></picture></a>
+    <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Rechercher un service (ex. EDR, XDR, SOC)" aria-label="Rechercher un service"></form>
+    <button class="pill" id="cart" aria-label="Panier">Panier<span class="dot" id="dot"></span></button>
+  </div>
+</header>
+<nav id="menu" hidden aria-label="Menu principal"><div class="wrap">
+  <a href="#">Se connecter</a><a href="#">S'inscrire</a><a href="#">CGU</a><a href="#">Mentions légales</a><a href="#">Contact</a><a href="#">À propos de Sentivo</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="home" aria-label="Accueil">
+    <div id="hero" style="margin-top:16px"></div>
+    <p class="fixed" id="fixed"></p>
+    <h2>Catégories</h2><div class="cats" id="cats"></div>
+    <h2>Les Top Produits du moment</h2><div class="grid" id="top"></div>
+  </section>
+
+  <section id="results" hidden aria-label="Résultats de recherche">
+    <h2>Recherche</h2>
+    <div class="filters">
+      <label>Catégorie<select id="fcat"><option value="">Toutes</option></select></label>
+      <label>Prix min (€)<input id="fmin" type="number" min="0" inputmode="numeric"></label>
+      <label>Prix max (€)<input id="fmax" type="number" min="0" inputmode="numeric"></label>
+      <label>Trier par<select id="fsort">
+        <option value="relevance:asc">Pertinence</option><option value="price:asc">Prix croissant</option><option value="price:desc">Prix décroissant</option>
+        <option value="new:asc">Plus récents</option><option value="new:desc">Plus anciens</option><option value="availability:asc">Disponibilité</option></select></label>
+      <label class="chk"><input id="favail" type="checkbox"> Disponibles uniquement</label>
+    </div>
+    <div class="meta" id="meta" aria-live="polite"></div>
+    <div class="grid" id="list"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><img src="assets/logo-simple.png" alt="" height="36"><a href="#">CGU</a><a href="#">Mentions légales</a><a href="#">Contact</a><a href="#">LinkedIn</a><a href="#">X</a></div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => n.toLocaleString('fr-FR', {style:'currency', currency:'EUR', maximumFractionDigits:0});
+const ICON = { // pictos au trait, style de la charte
+  soc:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><path d="M3 20C8 11 14 7 20 7s12 4 17 13c-5 9-11 13-17 13S8 29 3 20z"/></svg>',
+  edr:'<svg viewBox="0 0 40 40"><path d="M20 4l14 5v10c0 9-6 14-14 17C12 33 6 28 6 19V9z"/><path d="M14 20l4 4 8-8"/></svg>',
+  xdr:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="4"/><circle cx="7" cy="8" r="3"/><circle cx="33" cy="8" r="3"/><circle cx="7" cy="32" r="3"/><circle cx="33" cy="32" r="3"/><path d="M9 10l8 7M31 10l-8 7M9 30l8-7M31 30l-8-7"/></svg>'};
+const API = window.API_URL || 'http://localhost:3000'; // URL de l'API (backend)
+let cartCount = 0, slides = [], cur = 0, page = 1, timer;
+
+function card(s) {
+  return `<article class="card ${s.available ? '' : 'off'}">
+    <div class="body"><span class="ic">${ICON[s.cat]}</span><h3>${esc(s.name)}</h3><p class="d">${esc(s.desc)}</p>
+    <span class="state">${s.available ? (s.trial ? 'Disponible immédiatement · essai 14 jours' : 'Disponible immédiatement') : 'Service momentanément indisponible'}</span>
+    <div class="price">${eur(s.price)} <small>HT / utilisateur / mois</small></div></div>
+    <button class="add" data-add ${s.available ? '' : 'disabled'}>${s.available ? (s.trial ? 'Essayer maintenant' : "S'abonner maintenant") : 'Service indisponible'}</button></article>`;
+}
+function showSlide(i) {
+  cur = (i + slides.length) % slides.length; const s = slides[cur];
+  $('#hero').innerHTML = `<div class="hero" style="background:linear-gradient(135deg,${esc(s.color)},#0A1128 85%)"><h1>${esc(s.title)}</h1><p>${esc(s.text)}</p>
+    <button class="btn" data-cat="${esc(s.cat)}">${esc(s.cta)}</button></div>
+    <div class="ctrl"><button data-prev aria-label="Diapositive précédente">‹</button>
+    ${slides.map((_, k) => `<button class="pip" data-pip="${k}" aria-label="Diapositive ${k+1}" aria-current="${k===cur}"></button>`).join('')}
+    <button data-next aria-label="Diapositive suivante">›</button></div>`;
+}
+async function loadHome() {
+  const h = await (await fetch(API + '/api/home')).json();
+  slides = h.carousel; showSlide(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => showSlide(cur + 1), 6000);
+  $('#fixed').textContent = h.text;
+  $('#cats').innerHTML = h.categories.map(c => `<button class="cat" data-cat="${c.id}"><span class="ic">${ICON[c.id]}</span><b>${esc(c.name)}</b>${esc(c.desc)}</button>`).join('');
+  $('#fcat').insertAdjacentHTML('beforeend', h.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join(''));
+  $('#top').innerHTML = h.top.map(card).join('');
+}
+function active() { return $('#q').value.trim() || $('#fcat').value || $('#fmin').value || $('#fmax').value || $('#favail').checked; }
+async function run() {
+  const on = !!active();
+  $('#home').hidden = on; $('#results').hidden = !on;
+  if (!on) return;
+  const [sort, order] = $('#fsort').value.split(':');
+  const p = new URLSearchParams({q: $('#q').value.trim(), category: $('#fcat').value, min: $('#fmin').value, max: $('#fmax').value,
+    available: $('#favail').checked, sort, order, page});
+  const r = await (await fetch(API + '/api/search?' + p)).json();
+  $('#meta').textContent = `${r.total} service${r.total > 1 ? 's' : ''} trouvé${r.total > 1 ? 's' : ''} · calculé en ${r.ms.toFixed(2)} ms côté serveur`;
+  $('#list').innerHTML = r.items.length ? r.items.map(card).join('') : '';
+  if (!r.items.length) $('#list').innerHTML = '<div class="empty">Aucun service ne correspond. Essayez un autre mot ou retirez un filtre.</div>';
+  $('#pager').innerHTML = r.pages > 1 ? `<button data-pg="${r.page-1}" ${r.page<=1?'disabled':''}>Précédent</button><span>Page ${r.page} / ${r.pages}</span><button data-pg="${r.page+1}" ${r.page>=r.pages?'disabled':''}>Suivant</button>` : '';
+}
+let deb; const go = () => { page = 1; clearTimeout(deb); deb = setTimeout(run, 120); };
+['#q','#fmin','#fmax'].forEach(s => $(s).addEventListener('input', go));
+['#fcat','#fsort','#favail'].forEach(s => $(s).addEventListener('change', go));
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.cat !== undefined) { $('#fcat').value = t.dataset.cat; scrollTo(0, 0); go(); }
+  if ('prev' in t.dataset) { clearInterval(timer); showSlide(cur - 1); }
+  if ('next' in t.dataset) { clearInterval(timer); showSlide(cur + 1); }
+  if (t.dataset.pip) { clearInterval(timer); showSlide(+t.dataset.pip); }
+  if (t.dataset.pg) { page = +t.dataset.pg; run(); scrollTo(0, 0); }
+  if ('add' in t.dataset && !t.disabled) { cartCount++; $('#dot').classList.add('on'); $('#cart').setAttribute('aria-label', `Panier, ${cartCount} article(s)`); }
+});
+$('#burger').onclick = () => { const m = $('#menu'); m.hidden = !m.hidden; $('#burger').setAttribute('aria-expanded', String(!m.hidden)); };
+$('.logo').onclick = e => { e.preventDefault(); $('#q').value = ''; $('#fcat').value = ''; $('#fmin').value = ''; $('#fmax').value = ''; $('#favail').checked = false; run(); };
+loadHome();
+</script>
+</body>
+</html>
